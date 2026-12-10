@@ -1,7 +1,7 @@
 # googletrans-test
 
-![GitHub License](https://img.shields.io/github/license/aikenf/googletrans-test)
-![GitHub Release](https://img.shields.io/github/v/release/aikenf/googletrans-test)
+![GitHub License](https://img.shields.io/github/license/kreier/googletrans-test)
+![GitHub Release](https://img.shields.io/github/v/release/kreier/googletrans-test)
 
 A lightweight, fast test suite and status dashboard for validating the [`googletrans`](https://pypi.org/project/googletrans/) Python package (targeting version `4.0.2`).
 
@@ -18,17 +18,17 @@ This repository provides:
 ## Daily Test Execution Heatmap
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aikenf/googletrans-test/data/heatmap_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aikenf/googletrans-test/data/heatmap_light.svg">
-  <img alt="Test Suite Execution Heatmap" src="https://raw.githubusercontent.com/aikenf/googletrans-test/data/heatmap_dark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kreier/googletrans-test/data/heatmap_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kreier/googletrans-test/data/heatmap_light.svg">
+  <img alt="Test Suite Execution Heatmap" src="https://raw.githubusercontent.com/kreier/googletrans-test/data/heatmap_dark.svg">
 </picture>
 
 ## Hourly Test Execution Heatmap (Past 53 Days)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aikenf/googletrans-test/data/hourly_heatmap_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aikenf/googletrans-test/data/hourly_heatmap_light.svg">
-  <img alt="Hourly Test Execution Heatmap" src="https://raw.githubusercontent.com/aikenf/googletrans-test/data/hourly_heatmap_dark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kreier/googletrans-test/data/hourly_heatmap_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kreier/googletrans-test/data/hourly_heatmap_light.svg">
+  <img alt="Hourly Test Execution Heatmap" src="https://raw.githubusercontent.com/kreier/googletrans-test/data/hourly_heatmap_dark.svg">
 </picture>
 
 ---
@@ -98,11 +98,14 @@ python generate_report.py --skip-tests
 
 ## Continuous Integration & GitHub Pages
 
-1. **Push to `main` / `master` (`.github/workflows/deploy-pages.yml`):**
+1. **Push / Daily Schedule (`.github/workflows/deploy-pages.yml`):**
+   - Runs on pushes to `main` / `master`, daily at `00:17 UTC`, and via manual `workflow_dispatch`.
    - Checks out code from `main` and telemetry from the orphan `data` branch into `data/`.
    - Runs `python generate_report.py --skip-tests` (stdlib only, no `pip install`) to render `public/index.html`.
    - Deploys to GitHub Pages.
-2. **Test Execution Workflow (`.github/workflows/run-tests.yml`):**
+2. **Docker Hourly Runner (`docker/` & `.github/workflows/publish-docker.yml`):**
+   - Runs the async test suite every hour on an external machine and force-pushes updated telemetry to the orphan `data` branch. See [docker/README.md](docker/README.md) for setup.
+3. **Test Execution Workflow (`.github/workflows/run-tests.yml`):**
    - Checks out code from `main` and telemetry from the orphan `data` branch into `data/`.
    - Installs only `googletrans==4.0.2`, runs `python generate_report.py` in-process, force-pushes a single clean commit to the orphan `data` branch (`history.csv`, `latest_run.json`, and 4 SVG heatmaps), and deploys `public/` to GitHub Pages.
 
