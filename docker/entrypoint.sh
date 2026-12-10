@@ -97,19 +97,19 @@ push_data_branch() {
 run_cycle() {
     if [ "${PUSH_TO_GIT}" = "true" ]; then
         validate_git_config || return 1
-        fetch_existing_data
+        fetch_existing_data || return 1
     fi
 
     if [ "${SKIP_TESTS}" = "true" ]; then
         log "Running generate_report.py --skip-tests..."
-        python3 /app/generate_report.py --skip-tests
+        python3 /app/generate_report.py --skip-tests || return 1
     else
         log "Running googletrans test suite and generating report..."
-        python3 /app/generate_report.py
+        python3 /app/generate_report.py || return 1
     fi
 
     if [ "${PUSH_TO_GIT}" = "true" ]; then
-        push_data_branch
+        push_data_branch || return 1
     else
         log "PUSH_TO_GIT=${PUSH_TO_GIT}; skipping git push."
     fi
