@@ -5,7 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - 2026-12-02
+## [1.1.0] - 2026-12-10
+
+### Added
+- **Docker Hourly Runner (`Dockerfile`, `docker-compose.yml`, `docker/entrypoint.sh`):** Added a containerized runner that executes `generate_report.py` on an hourly UTC schedule and force-pushes updated telemetry to the single-commit orphan `data` branch using `GIT_ASKPASS` (`docker/git-askpass.sh`) and `GITHUB_TOKEN`.
+- **GHCR Multi-Arch Image Publishing (`.github/workflows/publish-docker.yml`):** Added CI workflow to build and publish `linux/amd64` and `linux/arm64` images to `ghcr.io/kreier/googletrans-test:latest`.
+- **Daily GitHub Pages Refresh & Fork Reconciliation:** Added a daily `00:17 UTC` schedule to `.github/workflows/deploy-pages.yml`, updated `README.md` heatmap and badge links for `kreier/googletrans-test`, and seeded pre-`2026-12-10` upstream historical telemetry into the `data` branch.
 
 ### Changed
 - **Consolidated Hourly CSV Telemetry (`data/history.csv` + `data/latest_run.json`):** Migrated from the 30 MB pretty-printed `data/history.json` (which duplicated full per-test stack traces on every run) to a compact append-only hourly CSV (~54 KB for 1,245 hours, >99.8% reduction) retaining at most one worst-run summary row per `(date, hour)`. Detailed per-test results are stored only for the latest run in `data/latest_run.json`.
