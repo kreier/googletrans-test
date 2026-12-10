@@ -13,6 +13,21 @@ This Docker setup replicates the GitHub Actions hourly test runner on any Linux/
   - **Fine-grained PAT (recommended):** Repository access -> `kreier/googletrans-test` (or your fork), Permissions -> **Contents: Read and write**.
   - **Classic PAT:** `repo` (or `public_repo` for public repositories).
 
+## Quick Start (Prebuilt Image from GHCR)
+
+Once the `Publish Docker Image` GitHub Actions workflow has run, you can pull and run the prebuilt multi-arch (`linux/amd64`, `linux/arm64`) image on any machine without building locally:
+
+```bash
+docker pull ghcr.io/kreier/googletrans-test:latest
+
+docker run -d \
+  --name googletrans-test-runner \
+  --restart unless-stopped \
+  -e GITHUB_REPOSITORY=kreier/googletrans-test \
+  -e GITHUB_TOKEN=github_pat_... \
+  ghcr.io/kreier/googletrans-test:latest
+```
+
 ## Quick Start (Docker Compose)
 
 1. Copy the example environment file and add your repository and token:
@@ -25,9 +40,9 @@ This Docker setup replicates the GitHub Actions hourly test runner on any Linux/
    GITHUB_TOKEN=github_pat_...
    ```
 
-2. Build and start the container in the background:
+2. Pull the prebuilt image (or build locally with `--build`) and start the container:
    ```bash
-   docker compose up -d --build
+   docker compose pull && docker compose up -d
    ```
 
 3. Check logs:
