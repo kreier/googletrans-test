@@ -1,0 +1,20 @@
+# Git / VCS
+.git/
+.github/
+
+# Generated telemetry & report outputs (managed at runtime on the data branch)
+data/
+public/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[codz]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Local secrets & logs
+.env
+*.log

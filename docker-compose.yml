@@ -1,0 +1,16 @@
+services:
+  googletrans-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: googletrans-test-runner
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TZ: UTC
+      GITHUB_EVENT_NAME: schedule
+    volumes:
+      - ./data:/app/data
+      - ./public:/app/public
