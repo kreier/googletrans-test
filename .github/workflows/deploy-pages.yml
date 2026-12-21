@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Checkout Telemetry Data (orphan branch)
         uses: actions/checkout@v7
@@ -46,6 +48,13 @@ jobs:
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v6
+
+      - name: Generate /api/v1/status.json
+        uses: kreier/status-api/.github/actions/generate-status@main
+        with:
+          site_dir: 'public/'
+          build_type: 'python'
+          source_path: '.'
 
       - name: Upload GitHub Pages Artifact
         uses: actions/upload-pages-artifact@v5
